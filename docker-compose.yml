@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: hls-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hls
+      POSTGRES_PASSWORD: hls
+      POSTGRES_DB: hls
+    ports:
+      - '5433:5432'
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U hls']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hls-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: hls
+      DB_PASSWORD: hls
+      DB_NAME: hls
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    restart: unless-stopped
+

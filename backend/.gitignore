@@ -1,0 +1,21 @@
+# 의존성 (가장 중요!)
+node_modules/
+
+# 빌드 결과물
+dist/
+artifacts/
+
+# 환경 변수 및 설정 (보안)
+.env
+.env.local
+
+# 로그 파일
+*.log
+npm-debug.log*
+
+# OS 설정 파일
+.DS_Store
+Thumbs.db
+
+# Docker 관련 데이터 (볼륨 설정 시)
+docker-data/
